@@ -6,7 +6,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 import logging
 
 from .core.config import settings
-from .routes import users, auth, activities, dashboard
+from .routes import users, auth, activities, dashboard, simulator
 from .database import Base, engine
 
 # Configure logging
@@ -63,6 +63,12 @@ app.include_router(
     dashboard.router,
     prefix=f"{settings.API_V1_STR}/dashboard",
     tags=["dashboard"]
+)
+
+app.include_router(
+    simulator.router,
+    prefix=f"{settings.API_V1_STR}/simulator",
+    tags=["simulator"]
 )
 
 # Add health check endpoint - ONCE, not twice

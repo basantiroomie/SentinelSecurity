@@ -145,26 +145,56 @@ sentinel/
 
 ## 🎯 Using the Threat Simulator
 
-The threat simulator generates realistic security events for testing and demonstration.
+The system includes a **built-in threat simulator** accessible directly from the dashboard (admin users only).
 
-1. **Clear existing data (optional)**
-   ```bash
-   python clear_database.py
-   ```
+### Using the Simulator from Dashboard
 
-2. **Run the simulator**
-   ```bash
-   python threat_simulator.py
-   ```
+1. **Login as admin** at http://localhost:3000
+   - Default credentials: `admin@example.com` / `Admin@123`
 
-3. **Simulator Commands**
-   - `start` - Begin simulation
-   - `stop` - Stop simulation
-   - `stats` - Show current statistics
-   - `set [n]` - Set threat percentage (e.g., `set 30` for 30% threats)
-   - `clear` - Clear all data
-   - `help` - Show available commands
-   - `exit` - Exit simulator
+2. **Navigate to Dashboard**
+   - The Threat Simulator panel appears at the top for admin users
+
+3. **Start Simulation**
+   - Click "▶ Start Simulation" button
+   - The simulator generates realistic login and file activity events
+   - Events include both normal and suspicious behaviors
+   - Real-time statistics show:
+     - Total events generated
+     - Threat events count
+     - Current threat percentage
+
+4. **Monitor Results**
+   - Dashboard updates automatically every 3 seconds
+   - Alerts appear in the "Recent Security Alerts" section
+   - Activity charts show increased login attempts
+   - Threat map displays geographic distribution
+
+5. **Stop Simulation**
+   - Click "⏹ Stop Simulation" to halt event generation
+   - Statistics are preserved for review
+
+### Command-Line Simulator (Alternative)
+
+For advanced testing, use the command-line simulator:
+
+```bash
+python threat_simulator.py
+```
+
+**Simulator Commands:**
+- `start` - Begin simulation
+- `stop` - Stop simulation
+- `stats` - Show current statistics
+- `set [n]` - Set threat percentage (e.g., `set 30` for 30% threats)
+- `clear` - Clear all data from database
+- `help` - Show available commands
+- `exit` - Exit simulator
+
+**Clear existing data (optional):**
+```bash
+python clear_database.py
+```
 
 ## 📊 Features in Detail
 

@@ -171,49 +171,6 @@ const Dashboard: React.FC = () => {
         />
       </div>
       
-      {/* Charts row */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-        <div className="bg-white rounded-lg shadow-sm p-6">
-          <h3 className="text-lg font-medium mb-4">Login Activity (Last 7 days)</h3>
-          <ActivityChart data={dashboardData.activityData} />
-          {dashboardData.activityData.length > 0 && (
-            <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
-              <div className="text-center">
-                <div className="text-gray-500">Total Successful</div>
-                <div className="text-2xl font-semibold text-green-600">
-                  {dashboardData.activityData.reduce((sum, day) => sum + day.successful, 0)}
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="text-gray-500">Total Failed</div>
-                <div className="text-2xl font-semibold text-red-600">
-                  {dashboardData.activityData.reduce((sum, day) => sum + day.failed, 0)}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-        
-        <div className="bg-white rounded-lg shadow-sm p-6">
-          <h3 className="text-lg font-medium mb-4">Threat Detection Map</h3>
-          <ThreatMap data={dashboardData.recentThreats} />
-          {dashboardData.recentThreats.length > 0 && (
-            <div className="mt-4 text-sm text-gray-600">
-              <p>Monitoring {dashboardData.recentThreats.length} potential threats</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {Array.from(new Set(dashboardData.recentThreats.map((t) => t.location)))
-                  .slice(0, 5)
-                  .map((location) => (
-                    <span key={location} className="px-2 py-1 bg-gray-100 rounded text-xs">
-                      {location}
-                    </span>
-                  ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-      
       {/* Recent alerts */}
       <div className="bg-white rounded-lg shadow-sm p-6">
         <div className="flex justify-between items-center mb-4">
